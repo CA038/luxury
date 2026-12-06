@@ -39,6 +39,21 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     categoryList.append(button);
   });
 
+  function openDetail(product) {
+    const detailContent = document.querySelector('#detail-content');
+    detailContent.replaceChildren();
+
+    const heading = document.createElement('h2');
+    heading.textContent = product.name;
+
+    const fullImg = document.createElement('img');
+    fullImg.src = `assets/images/product-${product.id}.jpg`;
+    fullImg.alt = `Ficha original del catálogo, página ${product.id}`;
+
+    detailContent.append(heading, fullImg);
+    document.querySelector('#detail').showModal();
+  }
+
   function updateActiveFilters() {
     favButton.classList.toggle('is-active', onlyFavorites);
     categoryButtons.forEach((btn, c) => {
@@ -76,7 +91,10 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     items.forEach((p, index) => {
       const card = document.createElement('article');
       card.className = 'product reveal';
-      card.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 90}ms`);
+      card.style.setProperty(
+        '--reveal-delay',
+        `${Math.min(index % 4, 3) * 90}ms`
+      );
 
       const favBtn = document.createElement('button');
       favBtn.type = 'button';
@@ -90,15 +108,23 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
         render();
       };
 
+      const mediaBtn = document.createElement('button');
+      mediaBtn.type = 'button';
+      mediaBtn.className = 'product__media';
+      mediaBtn.setAttribute('aria-label', `Ver ficha original de ${p.name}`);
+      mediaBtn.onclick = () => openDetail(p);
+
       const thumb = document.createElement('img');
       thumb.src = `assets/images/thumb-${p.id}.jpg`;
       thumb.alt = p.name;
       thumb.loading = 'lazy';
+      mediaBtn.append(thumb);
 
       const title = document.createElement('h3');
       title.textContent = p.name;
 
       const price = document.createElement('p');
+      price.className = 'product__price';
       price.textContent = p.prices.length
         ? money(p.prices[0])
         : 'Consultar precio';
@@ -107,44 +133,37 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
       detailBtn.type = 'button';
       detailBtn.className = 'detail-link';
       detailBtn.textContent = 'Ver ficha original';
-      detailBtn.onclick = () => {
-        const detailContent = document.querySelector('#detail-content');
-        detailContent.replaceChildren();
+      detailBtn.onclick = () => openDetail(p);
 
-        const heading = document.createElement('h2');
-        heading.textContent = p.name;
+      const actions = document.createElement('div');
+      actions.className = 'product__actions';
 
-        const fullImg = document.createElement('img');
-        fullImg.src = `assets/images/product-${p.id}.jpg`;
-        fullImg.alt = `Ficha original del catálogo, página ${p.id}`;
+      let selectedOption = p.prices.length ? 0 : -1;
 
-        detailContent.append(heading, fullImg);
-        document.querySelector('#detail').showModal();
-      };
-
-      const select = document.createElement('select');
-      select.setAttribute('aria-label', 'Presentación');
-      if (p.prices.length) {
+      if (p.prices.length > 1) {
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', 'Presentación');
         p.prices.forEach((val, idx) => {
           const opt = document.createElement('option');
           opt.value = String(idx);
           opt.textContent = `Opción ${idx + 1} · ${money(val)}`;
           select.append(opt);
         });
-      } else {
-        const opt = document.createElement('option');
-        opt.value = '-1';
-        opt.textContent = 'Consultar';
-        select.append(opt);
+        select.onchange = () => {
+          selectedOption = Number(select.value);
+          price.textContent = money(p.prices[selectedOption]);
+        };
+        actions.append(select);
       }
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.className = 'button';
       addBtn.textContent = 'Agregar al pedido';
-      addBtn.onclick = () => onAdd(p, Number(select.value));
+      addBtn.onclick = () => onAdd(p, selectedOption);
 
-      card.append(favBtn, thumb, title, price, detailBtn, select, addBtn);
+      actions.append(addBtn);
+      card.append(favBtn, mediaBtn, title, price, detailBtn, actions);
       grid.append(card);
     });
 
