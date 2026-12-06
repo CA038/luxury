@@ -123,4 +123,14 @@
   .product img {
     height: 130px;
   }
+
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 12px;
+  }
+
+  .whatsapp-float span {
+    display: none;
+  }
 }
