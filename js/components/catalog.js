@@ -117,23 +117,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     const actions = document.createElement('div');
     actions.className = 'product__actions';
 
-    let selectedOption = p.prices.length ? 0 : -1;
-
-    if (p.prices.length > 1) {
-      const select = document.createElement('select');
-      select.setAttribute('aria-label', 'Presentación');
-      p.prices.forEach((val, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = `Opción ${idx + 1} · ${money(val)}`;
-        select.append(opt);
-      });
-      select.onchange = () => {
-        selectedOption = Number(select.value);
-        price.textContent = money(p.prices[selectedOption]);
-      };
-      actions.append(select);
-    }
+    const selectedOption = p.prices.length ? 0 : -1;
 
     const addBtn = document.createElement('button');
     addBtn.type = 'button';

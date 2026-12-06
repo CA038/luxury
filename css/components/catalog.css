@@ -211,15 +211,6 @@
   width: 100%;
 }
 
-.product select {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 0;
-  border: 1px solid #d4d4d4;
-  background: #fafafa;
-  font-size: 13px;
-}
-
 .product .button {
   width: 100%;
   border-radius: 0;
