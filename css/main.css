@@ -1,0 +1,11 @@
+@import "core/base.css";
+@import "components/header.css";
+@import "components/hero.css";
+@import "components/categories.css";
+@import "components/catalog.css";
+@import "components/banner.css";
+@import "components/benefits.css";
+@import "components/social.css";
+@import "components/footer.css";
+@import "components/cart.css";
+@import "core/responsive.css";

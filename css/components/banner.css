@@ -1,0 +1,23 @@
+.banner {
+  border-radius: 14px;
+  background: linear-gradient(90deg, #101010 30%, transparent),
+    url(../../assets/images/banner.jpg) right center / auto 100% no-repeat,
+    #101010;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 25px 6%;
+  min-height: 120px;
+}
+
+.banner strong {
+  font-size: 48px;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.banner p {
+  letter-spacing: 3px;
+  font-size: 12px;
+}

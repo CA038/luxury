@@ -1,0 +1,73 @@
+@media (max-width: 760px) {
+  .header__nav {
+    gap: 12px;
+  }
+
+  .header__nav input {
+    margin: 0;
+    width: 100%;
+  }
+
+  .hero {
+    background-size: auto 100%;
+    min-height: 360px;
+  }
+
+  .hero__content {
+    background: linear-gradient(90deg, #000b, transparent);
+    padding: 35px 6% 65px;
+  }
+
+  .categories__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .catalog__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalog__heading {
+    display: block;
+    text-align: center;
+  }
+
+  .catalog__heading button {
+    position: static;
+    margin-bottom: 12px;
+  }
+
+  .banner {
+    gap: 12px;
+  }
+
+  .banner strong {
+    font-size: 30px;
+  }
+
+  .benefits__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .benefits__grid div {
+    border-right: 0;
+  }
+
+  .social__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  h2:before,
+  h2:after {
+    display: none;
+  }
+
+  .product img {
+    height: 130px;
+  }
+}

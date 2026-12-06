@@ -1,0 +1,17 @@
+.social__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.social img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform var(--dur-slow) var(--ease-lux),
+    filter var(--dur-slow) var(--ease-lux);
+}
+
+.social img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.06);
+}

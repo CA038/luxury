@@ -1,0 +1,62 @@
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  min-height: 390px;
+  background: linear-gradient(90deg, #090909 0%, #090909 28%, transparent 75%),
+    url(../../assets/images/hero.jpg) right center / auto 100% no-repeat,
+    #090909;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: -60px;
+  width: 100px;
+  height: 260px;
+  border-right: 18px solid var(--gold);
+  transform: rotate(-32deg);
+}
+
+.hero__content {
+  padding: 45px 8% 75px;
+  position: relative;
+  max-width: 650px;
+  animation: heroFadeUp 1.15s var(--ease-lux) both;
+}
+
+.hero small {
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 84px);
+  font-style: italic;
+  line-height: 0.92;
+  margin: 15px 0;
+  font-weight: 900;
+}
+
+.hero em {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 400px;
+  font-size: 18px;
+}

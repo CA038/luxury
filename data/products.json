@@ -1,0 +1,441 @@
+[
+  {
+    "id": 3,
+    "name": "Symplex Piranha X1",
+    "category": 0,
+    "prices": [
+      1227.0,
+      3459.15
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Compuestos pulidores · Ficha 4",
+    "category": 0,
+    "prices": [
+      1637.55,
+      4980.6
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Compuestos pulidores · Ficha 5",
+    "category": 0,
+    "prices": [
+      1637.55,
+      5108.25
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Compuestos pulidores · Ficha 6",
+    "category": 0,
+    "prices": [
+      1333.95,
+      4111.2
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Compuestos pulidores · Ficha 7",
+    "category": 0,
+    "prices": [
+      1478.85,
+      4407.9
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Compuestos pulidores · Ficha 8",
+    "category": 0,
+    "prices": [
+      1075.2
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Compuestos pulidores · Ficha 9",
+    "category": 0,
+    "prices": [
+      1090.73,
+      3171.08
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Ceras y selladores · Ficha 11",
+    "category": 1,
+    "prices": [
+      577.11,
+      837.15,
+      2168.85
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Symplex G5",
+    "category": 1,
+    "prices": [
+      1271.11
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Ceras y selladores · Ficha 13",
+    "category": 1,
+    "prices": [
+      581.66,
+      837.15
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Ceras y selladores · Ficha 14",
+    "category": 1,
+    "prices": [
+      740.93,
+      1192.5,
+      3633.38
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Ceras y selladores · Ficha 15",
+    "category": 1,
+    "prices": [
+      611.57,
+      1001.65
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Ceras y selladores · Ficha 16",
+    "category": 1,
+    "prices": [
+      624.56,
+      1215.05
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Restauración de plásticos y cuero · Ficha 18",
+    "category": 2,
+    "prices": [
+      610.59,
+      890.63,
+      2470.73
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Restauración de plásticos y cuero · Ficha 19",
+    "category": 2,
+    "prices": [
+      732.17,
+      1061.4,
+      3007.2
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Restauración de plásticos y cuero · Ficha 20",
+    "category": 2,
+    "prices": [
+      543.62
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Restauración de plásticos y cuero · Ficha 21",
+    "category": 2,
+    "prices": [
+      610.26,
+      2495.6
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Cerámicos · Ficha 23",
+    "category": 3,
+    "prices": [
+      850.16,
+      1054.5
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Cerámicos · Ficha 24",
+    "category": 3,
+    "prices": [
+      1097.52,
+      5636.1
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Cerámicos · Ficha 25",
+    "category": 3,
+    "prices": [
+      3831.75
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Cerámicos · Ficha 26",
+    "category": 3,
+    "prices": [
+      4563.15
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Cerámicos · Ficha 27",
+    "category": 3,
+    "prices": [
+      5168.63
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Cerámicos · Ficha 28",
+    "category": 3,
+    "prices": [
+      2800.2
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Cerámicos · Ficha 29",
+    "category": 3,
+    "prices": [
+      823.18
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Cerámicos · Ficha 30",
+    "category": 3,
+    "prices": [
+      888.19
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Cerámicos · Ficha 31",
+    "category": 3,
+    "prices": [
+      735.08
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Cerámicos · Ficha 32",
+    "category": 3,
+    "prices": [
+      585.56
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Cerámicos · Ficha 33",
+    "category": 3,
+    "prices": [
+      5323.94
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Limpieza y lavado · Ficha 35",
+    "category": 4,
+    "prices": [
+      608.97,
+      1825.99
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Limpieza y lavado · Ficha 36",
+    "category": 4,
+    "prices": [
+      1097.85
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Limpieza y lavado · Ficha 37",
+    "category": 4,
+    "prices": [
+      1097.85
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Limpieza y lavado · Ficha 38",
+    "category": 4,
+    "prices": [
+      969.98
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Symplex Platinum",
+    "category": 4,
+    "prices": [
+      1207.4
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Limpieza y lavado · Ficha 40",
+    "category": 4,
+    "prices": [
+      726.75,
+      1087.45
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Limpieza y lavado · Ficha 41",
+    "category": 4,
+    "prices": [
+      1097.85
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Limpieza y lavado · Ficha 42",
+    "category": 4,
+    "prices": [
+      976.88,
+      2189.72
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Limpieza y lavado · Ficha 43",
+    "category": 4,
+    "prices": [
+      2120.55
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Accesorios y pads · Ficha 45",
+    "category": 5,
+    "prices": [
+      1620.3
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Accesorios y pads · Ficha 46",
+    "category": 5,
+    "prices": [
+      830.25
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Accesorios y pads · Ficha 47",
+    "category": 5,
+    "prices": [
+      661.2
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Accesorios y pads · Ficha 48",
+    "category": 5,
+    "prices": [
+      1106.25
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Accesorios y pads · Ficha 49",
+    "category": 5,
+    "prices": [
+      1278.75
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Accesorios y pads · Ficha 50",
+    "category": 5,
+    "prices": [
+      285.53
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Accesorios y pads · Ficha 51",
+    "category": 5,
+    "prices": [
+      285.53
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Accesorios y pads · Ficha 52",
+    "category": 5,
+    "prices": [
+      285.53
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Accesorios y pads · Ficha 53",
+    "category": 5,
+    "prices": [
+      448.06
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Accesorios y pads · Ficha 54",
+    "category": 5,
+    "prices": [
+      448.06
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Accesorios y pads · Ficha 55",
+    "category": 5,
+    "prices": [
+      850.0
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Accesorios y pads · Ficha 56",
+    "category": 5,
+    "prices": [
+      1683.28
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Liquid Elements T4200",
+    "category": 5,
+    "prices": [
+      8667.41
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Accesorios y pads · Ficha 58",
+    "category": 5,
+    "prices": [
+      13831.2
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Accesorios y pads · Ficha 59",
+    "category": 5,
+    "prices": [
+      456.98
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# Luxury Detailing Pro
+Abrir con Live Server o `python -m http.server 8000` desde esta carpeta. HTML, CSS y JS separados. Datos en data/products.json. Las 52 fichas originales están disponibles en detalle. Nombres y presentaciones no transcritos se identifican por página/opción; verificar antes de publicar. Portada, logo y fotografías decorativas son recortes del mockup aprobado, no originales de alta resolución. Sin backend ni pagos. No se han verificado envíos ni promociones.
