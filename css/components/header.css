@@ -17,17 +17,31 @@
   flex-wrap: wrap;
 }
 
-.header__nav img {
+.header__logo img {
   width: 145px;
+  display: block;
   transition: transform var(--dur-smooth) var(--ease-lux),
     opacity var(--dur-smooth) var(--ease-lux);
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .header__nav a:hover {
   color: var(--gold);
 }
 
-.header__nav a:hover img {
+.header__logo:hover img {
   transform: scale(1.03);
 }
 
@@ -37,7 +51,7 @@
   color: white;
   border: 1px solid transparent;
   border-radius: 30px;
-  padding: 12px 16px;
+  padding: 10px 16px;
   transition: background-color var(--dur-smooth) var(--ease-lux),
     border-color var(--dur-smooth) var(--ease-lux),
     box-shadow var(--dur-smooth) var(--ease-lux);
@@ -61,4 +75,11 @@
 .header__nav button:hover,
 .header__nav button.is-active {
   color: var(--gold);
+}
+
+.header__toggle {
+  display: none;
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px 8px;
 }
