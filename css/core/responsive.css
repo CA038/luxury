@@ -32,6 +32,7 @@
   .header__menu.is-open {
     max-height: 420px;
     opacity: 1;
+    overflow: visible;
     padding-top: 10px;
     pointer-events: auto;
   }
@@ -41,8 +42,18 @@
     border-top: 1px solid #1e1e1e;
   }
 
-  .header__nav input {
+  .header__search {
     margin: 10px 0 4px;
+    width: 100%;
+  }
+
+  .header__nav input {
+    width: 100%;
+  }
+
+  .search-suggestions {
+    left: 0;
+    right: 0;
     width: 100%;
   }
 

@@ -1,14 +1,46 @@
 import { money } from '../core/config.js';
-import { read, save } from '../services/storage.js';
+import { read } from '../services/storage.js';
+
+function normalizeText(value) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function appendHighlightedText(container, text, query) {
+  const cleanQuery = query.trim();
+  if (!cleanQuery) {
+    container.textContent = text;
+    return;
+  }
+
+  const normText = normalizeText(text);
+  const firstToken = normalizeText(cleanQuery).split(/\s+/).find(Boolean);
+  const index = firstToken ? normText.indexOf(firstToken) : -1;
+
+  if (index === -1) {
+    container.textContent = text;
+    return;
+  }
+
+  const before = document.createTextNode(text.slice(0, index));
+  const mark = document.createElement('mark');
+  mark.textContent = text.slice(index, index + firstToken.length);
+  const after = document.createTextNode(text.slice(index + firstToken.length));
+  container.append(before, mark, after);
+}
 
 export function initCatalog(products, categories, onAdd, onRender = () => {}) {
   let category = null;
   let all = false;
   let onlyFavorites = false;
+  let activeSuggestion = -1;
 
   const favorites = new Set(read('lux-favorites', []));
   const grid = document.querySelector('#products');
   const search = document.querySelector('#search');
+  const suggestionsBox = document.querySelector('#search-suggestions');
   const favButton = document.querySelector('#favorites');
   const order = [0, 1, 3, 4, 2, 5];
   const categoryList = document.querySelector('#category-list');
@@ -31,14 +63,148 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     categoryList.append(button);
   });
 
+  function matchesQuery(text, rawQuery) {
+    const tokens = normalizeText(rawQuery).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return true;
+    const target = normalizeText(text);
+    return tokens.every((token) => target.includes(token));
+  }
+
+  function closeMobileMenu() {
+    const navMenu = document.querySelector('#nav-menu');
+    const menuToggle = document.querySelector('#menu-toggle');
+    if (navMenu && navMenu.classList.contains('is-open')) {
+      navMenu.classList.remove('is-open');
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+    }
+  }
+
+  function hideSuggestions() {
+    if (!suggestionsBox) return;
+    suggestionsBox.hidden = true;
+    suggestionsBox.replaceChildren();
+    activeSuggestion = -1;
+    search.setAttribute('aria-expanded', 'false');
+  }
+
   function selectCategory(c) {
     category = c;
     all = true;
     onlyFavorites = false;
+    search.value = '';
+    hideSuggestions();
+    closeMobileMenu();
     render();
     document
       .querySelector('#catalogo')
       .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectProductSuggestion(product) {
+    search.value = product.name;
+    category = null;
+    all = true;
+    onlyFavorites = false;
+    hideSuggestions();
+    closeMobileMenu();
+    render();
+    document
+      .querySelector('#catalogo')
+      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderSuggestions() {
+    if (!suggestionsBox) return;
+    const rawQuery = search.value.trim();
+    if (!rawQuery) {
+      hideSuggestions();
+      return;
+    }
+
+    const matchingCats = order
+      .filter((c) => matchesQuery(categories[c], rawQuery))
+      .slice(0, 2);
+
+    const matchingProducts = products
+      .filter((p) =>
+        matchesQuery(`${p.name} ${categories[p.category]}`, rawQuery)
+      )
+      .slice(0, 6 - matchingCats.length);
+
+    suggestionsBox.replaceChildren();
+    activeSuggestion = -1;
+
+    if (!matchingCats.length && !matchingProducts.length) {
+      const empty = document.createElement('div');
+      empty.className = 'search-suggestions__empty';
+      empty.textContent = `Sin sugerencias para "${rawQuery}"`;
+      suggestionsBox.append(empty);
+      suggestionsBox.hidden = false;
+      search.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    matchingCats.forEach((c) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'search-suggestion';
+      item.setAttribute('role', 'option');
+
+      const info = document.createElement('div');
+      info.className = 'search-suggestion__info';
+
+      const title = document.createElement('span');
+      title.className = 'search-suggestion__title';
+      appendHighlightedText(title, categories[c], rawQuery);
+
+      const meta = document.createElement('span');
+      meta.className = 'search-suggestion__meta';
+      meta.textContent = 'Categoría';
+
+      info.append(title, meta);
+      item.append(info);
+      item.onmousedown = (e) => e.preventDefault();
+      item.onclick = () => selectCategory(c);
+      suggestionsBox.append(item);
+    });
+
+    matchingProducts.forEach((p) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'search-suggestion';
+      item.setAttribute('role', 'option');
+
+      const thumb = document.createElement('img');
+      thumb.src = `assets/images/thumb-${p.id}.jpg`;
+      thumb.alt = '';
+
+      const info = document.createElement('div');
+      info.className = 'search-suggestion__info';
+
+      const title = document.createElement('span');
+      title.className = 'search-suggestion__title';
+      appendHighlightedText(title, p.name, rawQuery);
+
+      const meta = document.createElement('span');
+      meta.className = 'search-suggestion__meta';
+      meta.textContent = categories[p.category];
+
+      const price = document.createElement('span');
+      price.className = 'search-suggestion__price';
+      price.textContent = p.prices.length ? money(p.prices[0]) : 'Consultar';
+
+      info.append(title, meta);
+      item.append(thumb, info, price);
+      item.onmousedown = (e) => e.preventDefault();
+      item.onclick = () => selectProductSuggestion(p);
+      suggestionsBox.append(item);
+    });
+
+    suggestionsBox.hidden = false;
+    search.setAttribute('aria-expanded', 'true');
   }
 
   function openDetail(product) {
@@ -157,7 +323,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
   }
 
   function render() {
-    const query = search.value.trim().toLowerCase();
+    const query = search.value.trim();
     const isShowcase = !all && !query && !onlyFavorites;
 
     document.querySelector('#catalog-title').textContent = onlyFavorites
@@ -174,7 +340,6 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
 
     if (isShowcase) {
       document.querySelector('#empty').hidden = true;
-      // Dos bloques destacados por categoría: Compuestos pulidores (0) y Cerámicos (3)
       [
         { cat: 0, img: 0 },
         { cat: 3, img: 2 },
@@ -189,7 +354,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
       (p) =>
         (category === null || p.category === category) &&
         (!onlyFavorites || favorites.has(p.id)) &&
-        `${p.name} ${categories[p.category]}`.toLowerCase().includes(query)
+        matchesQuery(`${p.name} ${categories[p.category]}`, query)
     );
 
     document.querySelector('#empty').hidden = items.length > 0;
@@ -202,14 +367,56 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     category = null;
     all = true;
     onlyFavorites = false;
+    renderSuggestions();
     render();
   };
+
+  search.onfocus = () => {
+    if (search.value.trim()) renderSuggestions();
+  };
+
+  search.onkeydown = (event) => {
+    if (!suggestionsBox || suggestionsBox.hidden) return;
+    const options = [
+      ...suggestionsBox.querySelectorAll('.search-suggestion'),
+    ];
+    if (!options.length) return;
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      activeSuggestion = (activeSuggestion + 1) % options.length;
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      activeSuggestion =
+        (activeSuggestion - 1 + options.length) % options.length;
+    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
+      event.preventDefault();
+      options[activeSuggestion].click();
+      return;
+    } else if (event.key === 'Escape') {
+      hideSuggestions();
+      return;
+    } else {
+      return;
+    }
+
+    options.forEach((opt, idx) =>
+      opt.classList.toggle('is-selected', idx === activeSuggestion)
+    );
+  };
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.header__search')) {
+      hideSuggestions();
+    }
+  });
 
   document.querySelector('#all-products').onclick = () => {
     category = null;
     all = true;
     onlyFavorites = false;
     search.value = '';
+    hideSuggestions();
     render();
   };
 
@@ -219,6 +426,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
       onlyFavorites = true;
       all = true;
       search.value = '';
+      hideSuggestions();
       render();
     };
   }
