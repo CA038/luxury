@@ -26,6 +26,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .catalog__showcase {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-showcase {
+    grid-column: 1 / -1;
+  }
+
   .catalog__heading {
     display: block;
     text-align: center;
