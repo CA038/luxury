@@ -7,10 +7,10 @@ export function initCart() {
 
   function render() {
     save('lux-cart', items);
-    document.querySelector('#count').textContent = items.reduce(
-      (sum, item) => sum + item.qty,
-      0
-    );
+    const countEl = document.querySelector('#count');
+    if (countEl) {
+      countEl.textContent = items.reduce((sum, item) => sum + item.qty, 0);
+    }
 
     const list = document.querySelector('#cart-items');
     list.replaceChildren();
@@ -65,7 +65,8 @@ export function initCart() {
     document.querySelector('#send-order').disabled = !items.length;
   }
 
-  document.querySelector('#cart-open').onclick = () => dialog.showModal();
+  const openBtn = document.querySelector('#cart-open');
+  if (openBtn) openBtn.onclick = () => dialog.showModal();
 
   document.querySelector('#send-order').onclick = () => {
     const message =

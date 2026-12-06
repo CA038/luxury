@@ -57,7 +57,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
   }
 
   function updateActiveFilters() {
-    favButton.classList.toggle('is-active', onlyFavorites);
+    if (favButton) favButton.classList.toggle('is-active', onlyFavorites);
     categoryButtons.forEach((btn, c) => {
       btn.classList.toggle('is-active', category === c && !onlyFavorites);
     });
@@ -213,13 +213,15 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     render();
   };
 
-  favButton.onclick = () => {
-    category = null;
-    onlyFavorites = true;
-    all = true;
-    search.value = '';
-    render();
-  };
+  if (favButton) {
+    favButton.onclick = () => {
+      category = null;
+      onlyFavorites = true;
+      all = true;
+      search.value = '';
+      render();
+    };
+  }
 
   render();
 }
