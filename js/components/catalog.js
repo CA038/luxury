@@ -71,18 +71,6 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
       `${Math.min(index % 4, 3) * 80}ms`
     );
 
-    const favBtn = document.createElement('button');
-    favBtn.type = 'button';
-    favBtn.className = 'favorite';
-    favBtn.setAttribute('aria-label', 'Favorito');
-    favBtn.textContent = favorites.has(p.id) ? '♥' : '♡';
-    favBtn.onclick = () => {
-      if (favorites.has(p.id)) favorites.delete(p.id);
-      else favorites.add(p.id);
-      save('lux-favorites', [...favorites]);
-      render();
-    };
-
     const mediaBtn = document.createElement('button');
     mediaBtn.type = 'button';
     mediaBtn.className = 'product__media';
@@ -126,7 +114,7 @@ export function initCatalog(products, categories, onAdd, onRender = () => {}) {
     addBtn.onclick = () => onAdd(p, selectedOption);
 
     actions.append(addBtn);
-    card.append(favBtn, mediaBtn, price, title, catLabel, detailBtn, actions);
+    card.append(mediaBtn, price, title, catLabel, detailBtn, actions);
     return card;
   }
 
