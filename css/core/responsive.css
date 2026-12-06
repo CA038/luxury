@@ -53,10 +53,6 @@
     border-right: 0;
   }
 
-  .social__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .footer__grid {
     grid-template-columns: 1fr 1fr;
     gap: 24px;

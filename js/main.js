@@ -46,7 +46,7 @@ async function start() {
 
   document
     .querySelectorAll(
-      '.categories, .catalog__heading, .banner, .benefits, .social, .footer'
+      '.categories, .catalog__heading, .banner, .benefits, .footer'
     )
     .forEach((el) => el.classList.add('reveal'));
 
